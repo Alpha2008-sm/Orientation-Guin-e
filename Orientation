@@ -109,7 +109,7 @@ function calculerOrientation() {
 
   let details = '';
   if (orientation === 'scientifique') {
-    details = '\nFilières possibles : Sciences Mathématiques, Sciences Expérimentales, Informatique, Médecine.\nMétiers en Guinée : Ingénieur informatique, Enseignant de sciences, Médecin, Analyste données.';
+    details = '\nFilières possibles : Sciences Mathématiques, Sciences Expérimentales, Informatique, Médecine.\nMétiers en Guinée : Ingénieur informatique, Enseignant de sciences, Médecin, Analyste de données, Chercheur.';
   } else if (orientation === 'littéraire') {
     details = '\nFilières possibles : Lettres Modernes, Sciences Sociales, Droit, Journalisme.\nMétiers en Guinée : Enseignant, Journaliste, Juriste, Chargé de communication.';
   } else if (orientation === 'technique') {
