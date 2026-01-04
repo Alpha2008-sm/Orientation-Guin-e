@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orientation Guinée</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fa; color: #333; }
+    header { background: #0b7a3e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 20px; display: flex; align-items: center; }
+    header h1 img { width: 40px; height: 40px; margin-right: 10px; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; font-weight: bold; }
+    .hero { padding: 40px 20px; text-align: center; background: linear-gradient(rgba(11,122,62,0.9), rgba(11,122,62,0.9)), url(''); color: white; }
+    .hero h2 { font-size: 26px; }
+    .hero button { margin: 10px; padding: 12px 20px; border: none; border-radius: 5px; background: #ffd700; font-weight: bold; cursor: pointer; }
+    .section { padding: 30px 20px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    footer { background: #0b7a3e; color: white; text-align: center; padding: 15px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><img src="logo.png" alt="Logo Orientation Guinée" /> Orientation Guinée</h1>
+  <nav>
+    <a href="#">Accueil</a>
+    <a href="#test">Orientation</a>
+    <a href="#">Filières</a>
+    <a href="#">Métiers</a>
+    <a href="#parents">Parents</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Trouve ta voie, construis ton avenir</h2>
+  <p>Orientation scolaire adaptée à la réalité guinéenne</p>
+  <button>Faire le test d’orientation</button>
+  <button>Découvrir les métiers</button>
+</section>
+
+<section class="section" id="test">
+  <h2>🧪 Test d’orientation scolaire</h2>
+  <p>Réponds honnêtement pour découvrir la filière qui te correspond.</p>
+
+  <form id="orientationTest">
+    <div class="card">
+      <p>1️⃣ Quelle matière préfères-tu ?</p>
+      <label><input type="radio" name="q1" value="science"> Mathématiques / Sciences</label><br>
+      <label><input type="radio" name="q1" value="lettres"> Français / Langues</label><br>
+      <label><input type="radio" name="q1" value="tech"> Technique / Pratique</label>
+    </div><br>
+
+    <div class="card">
+      <p>2️⃣ Quel type de travail t’attire ?</p>
+      <label><input type="radio" name="q2" value="science"> Recherche / Analyse</label><br>
+      <label><input type="radio" name="q2" value="lettres"> Communication / Enseignement</label><br>
+      <label><input type="radio" name="q2" value="tech"> Réparation / Création</label>
+    </div><br>
+
+    <div class="card">
+      <p>3️⃣ Comment préfères-tu apprendre ?</p>
+      <label><input type="radio" name="q3" value="science"> En résolvant des problèmes</label><br>
+      <label><input type="radio" name="q3" value="lettres"> En lisant et expliquant</label><br>
+      <label><input type="radio" name="q3" value="tech"> En pratiquant directement</label>
+    </div><br>
+
+    <button type="button" onclick="calculerOrientation()">Voir mon orientation</button>
+  </form>
+
+  <h3 id="resultat"></h3>
+</section>
+
+<section class="section" id="parents">
+  <h2>👨‍👩‍👧‍👦 Espace Parents</h2>
+  <p>Conseils simples pour accompagner votre enfant dans son orientation scolaire.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Écouter avant de décider</h3>
+      <p>Discutez avec votre enfant de ses intérêts et de ses points forts. Évitez d’imposer un choix.</p>
+    </div>
+    <div class="card">
+      <h3>Observer les résultats scolaires</h3>
+      <p>Analysez les matières où il réussit le mieux et celles qui le motivent réellement.</p>
+    </div>
+    <div class="card">
+      <h3>Tenir compte des réalités en Guinée</h3>
+      <p>Informez-vous sur les filières et métiers qui offrent des débouchés locaux.</p>
+    </div>
+    <div class="card">
+      <h3>Encourager la formation technique</h3>
+      <p>Les métiers techniques et professionnels sont essentiels au développement du pays.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+function calculerOrientation() {
+  let scores = { science: 0, lettres: 0, tech: 0 };
+  const questions = ['q1', 'q2', 'q3'];
+  for (let q of questions) {
+    const reponse = document.querySelector('input[name="'+q+'"]:checked');
+    if (reponse) { scores[reponse.value]++; }
+  }
+  let orientation = 'scientifique';
+  if (scores.lettres > scores.science && scores.lettres > scores.tech) orientation = 'littéraire';
+  if (scores.tech > scores.science && scores.tech > scores.lettres) orientation = 'technique';
+
+  let details = '';
+  if (orientation === 'scientifique') {
+    details = '\nFilières possibles : Sciences Mathématiques, Sciences Expérimentales, Informatique, Médecine.\nMétiers en Guinée : Ingénieur informatique, Enseignant de sciences, Médecin, Analyste données.';
+  } else if (orientation === 'littéraire') {
+    details = '\nFilières possibles : Lettres Modernes, Sciences Sociales, Droit, Journalisme.\nMétiers en Guinée : Enseignant, Journaliste, Juriste, Chargé de communication.';
+  } else if (orientation === 'technique') {
+    details = '\nFilières possibles : Électrotechnique, Mécanique, Informatique Technique, BTP.\nMétiers en Guinée : Technicien réseau, Électricien, Mécanicien, Technicien BTP.';
+  }
+
+  document.getElementById('resultat').innerText = '🎓 Orientation conseillée : Filière ' + orientation.toUpperCase() + details;
+}
+</script>
+
+<footer>
+  <p>© 2026 Orientation Guinée – Pour l’avenir de la jeunesse 🇬🇳</p>
+</footer>
+
+</body>
+</html>
